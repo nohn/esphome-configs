@@ -35,7 +35,11 @@ display:
   inverted: true
   length: 4
   lambda: |-
-    it.printf("%4.0f", id(id_mhz19_co2).state);
+    if (id(id_display).state) {
+      it.printf("%4.0f", id(id_mhz19_co2).state);
+    } else {
+      it.print("    ");
+    }
 
 switch:
   - platform: template
@@ -44,6 +48,11 @@ switch:
     optimistic: true
     on_turn_on:
       mhz19.calibrate_zero: id_mhz19
+  - platform: template
+    name: ${upper_devicename} Display
+    id: id_display
+    optimistic: true
+    restore_mode: always_on
 
 api:
   services:
