@@ -4,6 +4,7 @@
 **/lib/
 **/src/
 **/platformio.ini
+/secrets.yaml
 /.idea
 /Makefile
 /cleanup.sh
