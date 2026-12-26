@@ -9,6 +9,9 @@ esp32:
 <<: !include ../common/common.yaml
 <<: !include ../common/bluetooth_proxy.yaml
 
+logger:
+  baud_rate: 0  # Reserve GPIO1 and GPIO3 for the MH-Z19.
+
 uart:
   rx_pin: GPIO3
   tx_pin: GPIO1
